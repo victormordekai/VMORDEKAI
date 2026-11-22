@@ -105,7 +105,7 @@ export function sheetHtml(p, context = "page") {
     : "";
   const instagram = p.instagram
     ? `<a class="product-action product-action--ghost" href="${esc(p.instagram)}" target="_blank" rel="noopener noreferrer">Ver no Instagram ↗</a>`
-    : `<a class="product-action product-action--ghost" href="${CONTACT.instagram}" target="_blank" rel="noopener noreferrer">Instagram VMORDEKAI® ↗</a>`;
+    : `<a class="product-action product-action--ghost" href="${CONTACT.instagram}" target="_blank" rel="noopener noreferrer">Instagram VMORDEKAI ↗</a>`;
   const pageLink = context === "overlay"
     ? `<a class="product-action product-action--ghost" href="${pageOf(p)}">Página do produto →</a>`
     : "";
