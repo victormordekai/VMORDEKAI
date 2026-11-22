@@ -20,10 +20,13 @@
 /* ---------- CARDS INICIAIS (preservados) ---------- */
 .cards{
   display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns:1fr;
   gap:1.5rem;
   padding:3rem 2rem;
 }
+/* V02-5: quatro cards em grade equilibrada (1 → 2 → 4 colunas), sem card sozinho na linha */
+@media (min-width:640px){ .cards{ grid-template-columns:repeat(2, 1fr); } }
+@media (min-width:1200px){ .cards{ grid-template-columns:repeat(4, 1fr); } }
 .card{
   position:relative;
   display:block;
