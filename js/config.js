@@ -34,7 +34,7 @@ export const CONTACT = Object.freeze({
   instagram: "https://instagram.com/vmordekai",
   facebook: "https://www.facebook.com/vmordekai/",
   linkedin: "https://www.linkedin.com/in/victormordekai/",
-  retear: "https://victormordekai.github.io/RE-TEAR/",
+  retear: "https://retear.com.br/",
   formspree: "https://formspree.io/f/xeedjleg"
 });
 
