@@ -25,6 +25,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="imagens/logo-corpo.png">
   <link rel="apple-touch-icon" href="imagens/logo-corpo.png">
 
+  <link rel="preload" href="fontes/vmordekai.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
@@ -47,7 +48,10 @@
 
     <!-- ===== ABERTURA (preservada) ===== -->
     <section class="hero">
-      <img class="hero-logo" src="imagens/logo.png" alt="VMORDEKAI®">
+      <div class="vm-marca hero-logo" role="img" aria-label="VMORDEKAI®">
+        <img class="vm-marca__simbolo" src="imagens/marca/VMORDEKAI_simbolo.svg" alt="" width="200" height="200">
+        <span class="vm-marca__nome" aria-hidden="true">VMORDEKAI</span>
+      </div>
       <h2 class="titulo-principal">Design e Processos | Gestão e consultorias</h2>
       <br>
       <p>Praticidade ao alcance das mãos</p>
@@ -107,7 +111,7 @@
 
     <!-- ===== BARRA DE MARCA (preservada) ===== -->
     <div class="brand-bar">
-      <p>VMORDEKAI® | Praticidade ao alcance das mãos</p>
+      <p><span class="vm-nome">VMORDEKAI®</span> | Praticidade ao alcance das mãos</p>
     </div>
 
     <!-- ===== INTRODUÇÃO B2B ===== -->
@@ -124,7 +128,10 @@
       <div class="vm-briefing-content">
         <div class="vm-briefing-shape">
           <div class="vm-briefing-inner">
-            <img src="imagens/logo.png" alt="VMORDEKAI®" class="vm-briefing-logo">
+            <div class="vm-marca vm-briefing-logo" role="img" aria-label="VMORDEKAI®">
+              <img class="vm-marca__simbolo" src="imagens/marca/VMORDEKAI_simbolo.svg" alt="" width="200" height="200">
+              <span class="vm-marca__nome" aria-hidden="true">VMORDEKAI</span>
+            </div>
             <h2>BRIEFING</h2>
             <p class="vm-briefing-question">Como integrar<br>a Criatividade aos<br>seus processos?</p>
           </div>

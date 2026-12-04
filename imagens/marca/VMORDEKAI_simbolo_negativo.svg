@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<title>VMORDEKAI · símbolo (negativo)</title>
+<!-- Construção geométrica exata (sem traçado):
+     círculo de raio 100 com centro em (100, 100); quadrado inscrito com vértices nos quatro pontos cardeais.
+     · Setor superior: 90°, vértice no centro, entre 225° e 315° (corte do V a 45° que nasce no centro).
+     · Segmentos inferiores: partes do círculo além dos dois lados inferiores do quadrado inscrito
+       (corda do ponto esquerdo ao ponto inferior e do ponto inferior ao ponto direito).
+     · A faixa branca em V tem largura constante igual a r/√2 (o V superior é o V inferior transladado de r).
+     Cor oficial: #FFFFFF · rgb(198, 72, 50). -->
+<g fill="#FFFFFF">
+  <path id="setor" d="M100 100 L29.289322 29.289322 A100 100 0 0 1 170.710678 29.289322 Z"/>
+  <path id="segmento-esquerdo" d="M0 100 A100 100 0 0 0 100 200 Z"/>
+  <path id="segmento-direito" d="M100 200 A100 100 0 0 0 200 100 Z"/>
+</g>
+</svg>

@@ -1,0 +1,17 @@
+VMORDEKAI · fonte tipográfica proprietária (logotipo)
+
+Arquivos
+- vmordekai.otf  · original (Vmordekai Regular, versão 1.001), 160 glifos.
+- vmordekai.woff · conversão técnica de formato para web, sem alteração do desenho
+                   (fontTools, compressão zlib). Gerar .woff2 quando houver brotli disponível.
+
+Uso no site
+- Declarada em css/tokens.css (@font-face "Vmordekai") e exposta como --font-marca.
+- Aplicada somente onde VMORDEKAI se apresenta como marca: header, hero, briefing e barra de marca.
+  O texto corrido continua em --font-sans.
+
+Licença (tabela name da fonte, ID 13)
+Uso não comercial, sem derivações do desenho. CC BY-NC-ND 4.0 acrescida de reserva de marca:
+a licença alcança apenas o arquivo de fonte e não licencia as marcas, logotipos ou demais sinais
+distintivos do titular. Conversão técnica de formato (subsetting, webfont, hinting) permitida desde
+que não altere o desenho. Texto integral: LICENSE_FONTS.txt (a anexar a esta pasta).

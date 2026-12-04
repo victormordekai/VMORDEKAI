@@ -24,7 +24,7 @@ export const SITE = Object.freeze({
   copy: "© 2016–2026 VMORDEKAI® | Laboratório de Ideias | Curitiba – PR",
   slogan: "Praticidade ao alcance das mãos",
   cnpj: "26.732.865/0001-36",
-  logo: url("imagens/logo-corpo.png")
+  logo: url("imagens/marca/VMORDEKAI_simbolo.svg")
 });
 
 export const CONTACT = Object.freeze({

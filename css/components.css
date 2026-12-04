@@ -44,9 +44,11 @@ vm-header:not(:defined) > *{ display:none; }   /* evita piscar os links antes do
 .logo-text{
   display:flex;
   align-items:center;
-  font-size:1.1rem;
+  font-family:var(--font-marca);
+  font-size:1.25rem;
   line-height:1;
-  font-weight:700;
+  font-weight:400;
+  font-synthesis:none;   /* a fonte tem um só peso: nada de negrito sintético */
   color:var(--vm-red);
   user-select:none;
 }
@@ -118,8 +120,39 @@ vm-header:not(:defined) > *{ display:none; }   /* evita piscar os links antes do
 }
 
 @media (max-width:420px){
-  .logo-text{ font-size:1rem; }
+  .logo-text{ font-size:1.1rem; }
 }
+
+/* ---------- MARCA VMORDEKAI · símbolo vetorial + logotipo na fonte própria ----------
+   Proporções medidas na assinatura vertical original (imagens/logo.png):
+   largura do nome = 100%; diâmetro do símbolo = 38%; intervalo símbolo→nome = 12,2%.
+   O nome ocupa 5,896 em de largura de tinta e 0,70 em de altura de versal. */
+
+.vm-marca{
+  container-type:inline-size;
+  display:block;
+  color:var(--vm-red);
+  text-align:center;
+}
+.vm-marca__simbolo{
+  display:block;
+  width:38cqw;
+  height:auto;
+  aspect-ratio:1;
+  margin:0 auto;
+}
+.vm-marca__nome{
+  display:block;
+  margin-top:12.2cqw;
+  font-family:var(--font-marca);
+  font-size:calc(100cqw / 5.896);
+  font-weight:400;
+  font-synthesis:none;
+  line-height:.7;          /* caixa da linha = altura de versal, sem sobra acima ou abaixo */
+  letter-spacing:0;
+  white-space:nowrap;
+}
+.vm-nome{ font-family:var(--font-marca); font-weight:400; font-synthesis:none; letter-spacing:.02em; }
 
 /* ---------- BARRA DE MARCA (separador grafite) ---------- */
 

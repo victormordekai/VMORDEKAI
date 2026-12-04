@@ -12,6 +12,9 @@
 }
 .hero img{ display:block; width:60%; max-width:500px; height:auto; margin:0 auto 1.5rem; }
 .hero p{ max-width:600px; margin:0 auto 2rem; }
+/* Assinatura vetorial: mesma escala e respiro da antiga logo.png (nome = 58,2% da imagem; respiro = 33,4% do nome) */
+.hero .hero-logo{ width:min(34.9%, 291px); padding-block:min(11.66%, 97px); margin:0 auto 1.5rem; }
+.hero .hero-logo img{ width:38cqw; max-width:none; margin:0 auto; }
 
 /* Esmaece o que vem abaixo do título até o hover (animação da abertura) */
 .titulo-principal ~ *{ opacity:.28; transition:opacity .35s ease; }
@@ -126,7 +129,7 @@
 }
 .vm-briefing-shape:hover{ transform:scale(1.02); background:rgba(20, 15, 22, .74); box-shadow:0 30px 70px rgba(0, 0, 0, .28); }
 .vm-briefing-inner{ display:flex; flex-direction:column; align-items:center; gap:1rem; }
-.vm-briefing-logo{ width:45%; opacity:.95; }
+.vm-briefing-logo{ width:clamp(76px, 19.5vw, 170px); padding-block:clamp(25px, 6.5vw, 57px); opacity:.95; }   /* mesmo respiro da antiga logo.png */
 .vm-briefing-inner h2{
   font-size:clamp(3rem, 9vw, 7rem);
   line-height:.95;

@@ -4,6 +4,16 @@
    Nenhum outro arquivo declara cor de marca em valor literal.
 ========================================================= */
 
+/* ---------- Fonte proprietária do logotipo (ver fontes/LEIA-ME.txt) ---------- */
+@font-face{
+  font-family:"Vmordekai";
+  src:url("../fontes/vmordekai.woff") format("woff"),
+      url("../fontes/vmordekai.otf") format("opentype");
+  font-weight:400;
+  font-style:normal;
+  font-display:block;   /* a marca nunca aparece em fonte substituta */
+}
+
 :root{
   /* ---------- Paleta institucional ---------- */
   --vm-red:        rgb(198, 72, 50);   /* VERMELHO */
@@ -27,6 +37,7 @@
 
   /* ---------- Tipografia ---------- */
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+  --font-marca: "Vmordekai", var(--font-sans);   /* só onde VMORDEKAI se apresenta como marca */
   --tracking-tag: .2rem;               /* etiquetas em caixa alta */
 
   /* ---------- Formas ---------- */
