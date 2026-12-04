@@ -16,6 +16,7 @@
 //   lugar do link no nav e volta para ele quando o navbar reaparece; vibra de tempos em tempos.
 // · 0,7 s depois de o navbar sumir, o símbolo VMORDEKAI (sem o nome) surge suavemente como HUD no canto
 //   superior esquerdo; quando o navbar volta, ele vai na hora para o lugar do logo no nav.
+// · Hover em qualquer HUD: amplia suave e fica vermelho na hora. 10 s sem interação: HUDs a 60%.
 // · Ao passar o mouse, o HUD do SHOP mostra o nome: SELEÇÃO (leva ao Shop) ou, em páginas com carrinho
 //   (evento "vm:carrinho"), CARRINHO, com a contagem, abrindo o carrinho.
 
@@ -257,3 +258,17 @@ class SiteHeader extends HTMLElement {
 }
 
 customElements.define("vm-header", SiteHeader);
+
+/* ---------- HUDs ociosos: 10 s sem interação → 60% de opacidade; qualquer gesto devolve ---------- */
+{
+  const OCIOSO_HUDS_MS = 10000;
+  let t = 0;
+  const ativo = () => {
+    document.documentElement.classList.remove("vm-huds-ociosos");
+    clearTimeout(t);
+    t = setTimeout(() => document.documentElement.classList.add("vm-huds-ociosos"), OCIOSO_HUDS_MS);
+  };
+  ["scroll", "pointermove", "pointerdown", "keydown", "touchstart", "wheel"]
+    .forEach(ev => addEventListener(ev, ativo, { passive: true }));
+  ativo();
+}

@@ -177,8 +177,17 @@ vm-header:not(:defined) > *{ display:none; }   /* evita piscar os links antes do
 }
 .vm-hud-logo.is-on{ opacity:1; visibility:visible; pointer-events:auto; transform:none; transition-delay:0s; }
 .vm-hud-logo img{ display:block; width:100%; height:100%; filter:drop-shadow(0 2px 6px rgba(20, 15, 22, .18)); }
+.vm-hud-logo img{ transition:transform .35s var(--ease-out), opacity .6s ease; }
 .vm-hud-logo:hover img,
-.vm-hud-logo:focus-visible img{ transform:scale(1.06); transition:transform var(--dur-fast) ease; }
+.vm-hud-logo:focus-visible img{ transform:scale(1.1); }
+
+/* 10 s sem interação: todos os HUDs a 60% (ver site-header.js) */
+html.vm-huds-ociosos .vm-hud-nav,
+html.vm-huds-ociosos .vm-hud-logo img,
+html.vm-huds-ociosos .vm-siga-hud,
+html.vm-huds-ociosos .cart-fab{ opacity:.6; }
+.vm-hud-nav{ transition:opacity .6s ease, visibility 0s linear .45s; }
+.vm-hud-nav.is-on{ transition:opacity .6s ease, visibility 0s; }
 
 .vm-hud-btn{
   position:relative;
@@ -194,10 +203,11 @@ vm-header:not(:defined) > *{ display:none; }   /* evita piscar os links antes do
   box-shadow:var(--shadow-header);
   cursor:pointer;
   text-decoration:none;
-  transition:transform var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+  transition:transform .35s var(--ease-out), box-shadow .35s ease;
 }
+/* hover: amplia suave; cor vira vermelho na hora (sem transição de cor) */
 .vm-hud-btn:hover,
-.vm-hud-btn:focus-visible{ transform:scale(1.06); box-shadow:var(--shadow-panel); }
+.vm-hud-btn:focus-visible{ transform:scale(1.08); box-shadow:var(--shadow-panel); background:var(--vm-red); color:var(--vm-white); }
 .vm-hud-btn svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
 .vm-hud-btn--menu svg{ stroke-width:1.7; }
 .vm-hud-nav:not(.is-on) .vm-hud-btn--menu{ opacity:0; transition:opacity .2s ease; }
@@ -231,9 +241,10 @@ vm-header:not(:defined) > *{ display:none; }   /* evita piscar os links antes do
   height:20px;
   padding:0 5px;
   border-radius:999px;
+  border:1.5px solid var(--vm-white);
   background:var(--vm-red);
   color:var(--vm-white);
-  font:700 .68rem/20px var(--font-sans);
+  font:700 .68rem/17px var(--font-sans);
   text-align:center;
 }
 

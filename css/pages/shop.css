@@ -446,9 +446,9 @@
   letter-spacing:.14em;
   box-shadow:var(--shadow-card);
   cursor:pointer;
-  transition:transform var(--dur-fast) ease, background var(--dur-base) ease;
+  transition:transform .35s var(--ease-out), opacity .6s ease;
 }
-.cart-fab:hover{ transform:translateY(-2px); }
+.cart-fab:hover{ transform:translateY(-2px) scale(1.04); background:var(--vm-red); }   /* HUD: vermelho na hora */
 .cart-fab strong{ min-width:1.9rem; padding:.3rem .5rem; border-radius:999px; background:rgba(255, 255, 255, .16); letter-spacing:0; text-align:center; }
 .cart-fab.has-items{ background:var(--vm-red); }
 

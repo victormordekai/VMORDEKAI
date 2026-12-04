@@ -283,5 +283,10 @@ html.vm-abertura.vm-abertura--montada::after{ display:none; }
   font-size:1rem;
 }
 .vm-siga-hud svg{ display:block; width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.vm-siga-hud.is-on{ transition:opacity .6s ease; }
+.vm-siga-hud svg{ transition:transform .35s var(--ease-out); }
+/* hover: vermelho na hora, ícone amplia suave */
+.vm-siga-hud.is-on:hover,
+.vm-siga-hud.is-on:focus-visible{ background:var(--vm-red); color:var(--vm-white); }
 .vm-siga-hud:hover svg,
-.vm-siga-hud:focus-visible svg{ transform:scale(1.1); transition:transform var(--dur-fast) ease; }
+.vm-siga-hud:focus-visible svg{ transform:scale(1.12); }
