@@ -161,7 +161,7 @@ vm-header:not(:defined) > *{ display:none; }   /* evita piscar os links antes do
 }
 .vm-hud-nav.is-on{ visibility:visible; pointer-events:auto; transition-delay:0s; }
 
-.vm-hud-logo{
+.hud_vmordekai_nav{
   position:fixed;
   top:calc((var(--header-height) - 44px) / 2);
   left:max(1rem, env(safe-area-inset-left, 0px));
@@ -175,15 +175,29 @@ vm-header:not(:defined) > *{ display:none; }   /* evita piscar os links antes do
   transform:scale(.92);
   transition:opacity .6s ease, transform .6s var(--ease-out), visibility 0s linear .6s;
 }
-.vm-hud-logo.is-on{ opacity:1; visibility:visible; pointer-events:auto; transform:none; transition-delay:0s; }
-.vm-hud-logo img{ display:block; width:100%; height:100%; filter:drop-shadow(0 2px 6px rgba(20, 15, 22, .18)); }
-.vm-hud-logo img{ transition:transform .35s var(--ease-out), opacity .6s ease; }
-.vm-hud-logo:hover img,
-.vm-hud-logo:focus-visible img{ transform:scale(1.1); }
+.hud_vmordekai_nav.is-on{ opacity:1; visibility:visible; pointer-events:auto; transform:none; transition-delay:0s; }
+.hud_vmordekai_nav img{ display:block; width:100%; height:100%; filter:drop-shadow(0 2px 6px rgba(20, 15, 22, .18)); transition:transform .35s var(--ease-out), opacity .6s ease; }
+/* nome na fonte própria, sem fundo, no lugar onde fica o nome do navbar */
+.hud_vmordekai_nav .vm-hud-rotulo{
+  padding:0;
+  border:0;
+  background:none;
+  box-shadow:none;
+  font-family:var(--font-marca);
+  font-weight:400;
+  font-synthesis:none;
+  font-size:1.25rem;
+  letter-spacing:0;
+  text-shadow:0 1px 6px rgba(255, 255, 255, .85);
+}
+/* o logo do nav espera o HUD chegar para reaparecer */
+.logo-container.is-assumindo{ visibility:hidden; }
+.hud_vmordekai_nav:hover img,
+.hud_vmordekai_nav:focus-visible img{ transform:scale(1.1); }
 
 /* 10 s sem interação: todos os HUDs a 60% (ver site-header.js) */
 html.vm-huds-ociosos .vm-hud-nav,
-html.vm-huds-ociosos .vm-hud-logo img,
+html.vm-huds-ociosos .hud_vmordekai_nav img,
 html.vm-huds-ociosos .vm-siga-hud,
 html.vm-huds-ociosos .cart-fab{ opacity:.6; }
 .vm-hud-nav{ transition:opacity .6s ease, visibility 0s linear .45s; }
@@ -230,8 +244,11 @@ html.vm-huds-ociosos .cart-fab{ opacity:.6; }
   pointer-events:none;
   transition:opacity var(--dur-base) ease, transform var(--dur-base) var(--ease-out);
 }
-.vm-hud-btn--shop:hover .vm-hud-rotulo,
-.vm-hud-btn--shop:focus-visible .vm-hud-rotulo{ opacity:1; transform:translate(0, -50%); }
+/* rótulo à direita (HUDs do lado esquerdo da tela) */
+.vm-hud-rotulo--direita{ right:auto; left:calc(100% + .6rem); transform:translate(-10px, -50%); }
+/* mesma entrada e saída para todos os HUDs */
+.vm-hud:hover .vm-hud-rotulo,
+.vm-hud:focus-visible .vm-hud-rotulo{ opacity:1; transform:translate(0, -50%); }
 
 .vm-hud-badge{
   position:absolute;

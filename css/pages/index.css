@@ -261,7 +261,6 @@ html.vm-abertura.vm-abertura--montada::after{ display:none; }
   display:grid;
   place-items:center;
   box-sizing:border-box;
-  overflow:hidden;
   border:1.5px solid var(--vm-red);
   border-radius:28px;
   background:var(--vm-white);
@@ -282,6 +281,7 @@ html.vm-abertura.vm-abertura--montada::after{ display:none; }
   white-space:nowrap;
   font-size:1rem;
 }
+.vm-siga-hud:not(.is-on) .vm-hud-rotulo{ display:none; }   /* só existe como HUD */
 .vm-siga-hud svg{ display:block; width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
 .vm-siga-hud.is-on{ transition:opacity .6s ease; }
 .vm-siga-hud svg{ transition:transform .35s var(--ease-out); }

@@ -19,13 +19,13 @@ export function initSigaHud() {
 
   const reduzir = matchMedia("(prefers-reduced-motion: reduce)");
   const hud = document.createElement("a");
-  hud.className = "vm-siga-hud";
+  hud.className = "vm-hud vm-siga-hud";
   hud.href = botao.href;
   hud.target = "_blank";
   hud.rel = "noopener noreferrer";
   hud.setAttribute("aria-label", "Siga a VMORDEKAI® no Instagram");
   hud.tabIndex = -1;
-  hud.innerHTML = `<span class="vm-siga-hud__texto" aria-hidden="true">${botao.textContent.trim()}</span>${ICONE_INSTAGRAM}`;
+  hud.innerHTML = `<span class="vm-siga-hud__texto" aria-hidden="true">${botao.textContent.trim()}</span>${ICONE_INSTAGRAM}<span class="vm-hud-rotulo vm-hud-rotulo--direita" aria-hidden="true">INSTAGRAM</span>`;
   document.body.append(hud);
   const texto = hud.querySelector(".vm-siga-hud__texto");
   const icone = hud.querySelector("svg");

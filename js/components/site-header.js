@@ -16,7 +16,9 @@
 //   lugar do link no nav e volta para ele quando o navbar reaparece; vibra de tempos em tempos.
 // · 0,7 s depois de o navbar sumir, o símbolo VMORDEKAI (sem o nome) surge suavemente como HUD no canto
 //   superior esquerdo; quando o navbar volta, ele vai na hora para o lugar do logo no nav.
-// · Hover em qualquer HUD: amplia suave e fica vermelho na hora. 10 s sem interação: HUDs a 60%.
+// · Todos os HUDs são .vm-hud: hover amplia suave, fica vermelho na hora e mostra o nome em pílula
+//   (.vm-hud-rotulo: MENU, SELEÇÃO/CARRINHO, INSTAGRAM). O do símbolo é .hud_vmordekai_nav: nome na
+//   fonte própria, sem fundo. 10 s sem interação: HUDs a 60%.
 // · Ao passar o mouse, o HUD do SHOP mostra o nome: SELEÇÃO (leva ao Shop) ou, em páginas com carrinho
 //   (evento "vm:carrinho"), CARRINHO, com a contagem, abrindo o carrinho.
 
@@ -60,10 +62,10 @@ class SiteHeader extends HTMLElement {
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menu">☰</button>
         <nav class="nav-menu" id="nav-menu" aria-label="Navegação principal"><ul></ul></nav>
       </header>
-      <a class="vm-hud-logo" href="${PAGES.home}" aria-label="${SITE.name} — início" tabindex="-1" aria-hidden="true"><img src="${SITE.logo}" alt="" width="44" height="44"></a>
+      <a class="vm-hud hud_vmordekai_nav" href="${PAGES.home}" aria-label="${SITE.name} — início" tabindex="-1" aria-hidden="true"><img src="${SITE.logo}" alt="" width="44" height="44"><span class="vm-hud-rotulo vm-hud-rotulo--direita" aria-hidden="true">VMORDEKAI</span></a>
       <div class="vm-hud-nav" aria-hidden="true">
-        <button type="button" class="vm-hud-btn vm-hud-btn--menu" aria-label="Mostrar menu" tabindex="-1">${ICONE_MENU}</button>
-        <a class="vm-hud-btn vm-hud-btn--shop" href="${PAGES.shop}" aria-label="Seleção · Shop" tabindex="-1">${ICONE_SACOLA}<span class="vm-hud-badge" hidden>0</span><span class="vm-hud-rotulo" aria-hidden="true">SELEÇÃO</span></a>
+        <button type="button" class="vm-hud vm-hud-btn vm-hud-btn--menu" aria-label="Mostrar menu" tabindex="-1">${ICONE_MENU}<span class="vm-hud-rotulo" aria-hidden="true">MENU</span></button>
+        <a class="vm-hud vm-hud-btn vm-hud-btn--shop" href="${PAGES.shop}" aria-label="Seleção · Shop" tabindex="-1">${ICONE_SACOLA}<span class="vm-hud-badge" hidden>0</span><span class="vm-hud-rotulo" aria-hidden="true">SELEÇÃO</span></a>
       </div>`;
 
     const list = this.querySelector("ul");
@@ -80,7 +82,7 @@ class SiteHeader extends HTMLElement {
     this.#hudMenu = this.querySelector(".vm-hud-btn--menu");
     this.#hudShop = this.querySelector(".vm-hud-btn--shop");
     this.#badge = this.querySelector(".vm-hud-badge");
-    this.#hudLogo = this.querySelector(".vm-hud-logo");
+    this.#hudLogo = this.querySelector(".hud_vmordekai_nav");
     this.#linkShop = links.find(ehShop) || null;
 
     this.#bindMenu();
@@ -200,6 +202,9 @@ class SiteHeader extends HTMLElement {
     hud.tabIndex = -1;
     hud.setAttribute("aria-hidden", "true");
     if (!hud.classList.contains("is-on")) return;
+    // o logo do nav fica oculto até o HUD chegar: é o próprio HUD que assume o lugar
+    const logoNav = this.querySelector(".logo-container");
+    logoNav.classList.add("is-assumindo");
     const alvo = this.querySelector(".logo-container img").getBoundingClientRect();
     const corr = -this.#header.getBoundingClientRect().top;
     const r = hud.getBoundingClientRect();
@@ -212,6 +217,9 @@ class SiteHeader extends HTMLElement {
       hud.getAnimations().forEach(a => a.cancel());
       void hud.offsetWidth;
       hud.style.transition = "";
+      logoNav.classList.remove("is-assumindo");
+      if (!REDUZIR.matches) logoNav.querySelector(".logo-text")
+        .animate([{ opacity: 0, transform: "translateX(-6px)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: "ease-out" });
     };
     if (REDUZIR.matches) return fim();
     hud.animate([{ transform: "none" }, { transform: `translate(${dx}px, ${dy}px) scale(${k})` }],
