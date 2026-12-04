@@ -428,7 +428,7 @@
 .shop-steps p{ color:rgba(255, 255, 255, .75); line-height:1.6; }
 .shop-steps a{ color:var(--vm-blue); border-bottom:1px solid currentColor; }
 
-/* ---------- SELEÇÃO (carrinho → WhatsApp) ---------- */
+/* ---------- CARRINHO (→ WhatsApp) ---------- */
 .cart-fab{
   position:fixed;
   right:max(1rem, env(safe-area-inset-right, 0px));

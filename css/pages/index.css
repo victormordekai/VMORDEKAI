@@ -211,3 +211,68 @@
 @media (min-width:1800px){
   .vm-briefing-shape{ width:900px; }
 }
+
+/* =========================================================
+   ABERTURA V03 · ver js/modules/abertura.js
+   Cinza do hero → assinatura em frente diagonal → cortina curva sobe.
+========================================================= */
+html.vm-abertura{ overflow:hidden; }
+html.vm-abertura .hero .hero-logo{ visibility:hidden; }
+/* capa antes do módulo montar a camada (primeira pintura já coberta) */
+html.vm-abertura::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:2147483000;
+  background:var(--vm-hero);
+}
+html.vm-abertura.vm-abertura--montada::after{ display:none; }
+
+.vm-abertura__camada{
+  position:fixed;
+  inset:0;
+  z-index:2147483000;
+  overflow:hidden;
+  pointer-events:auto;
+  touch-action:none;
+}
+/* a sombra fica no pai: o recorte da cortina não a corta, e a borda curva aparece sobre o cinza */
+.vm-abertura__sombra{ position:absolute; inset:0; filter:drop-shadow(0 10px 18px rgba(20, 15, 22, .14)); }
+.vm-abertura__cortina{ position:absolute; inset:0; background:var(--vm-hero); will-change:clip-path; }
+.vm-abertura__marca{
+  position:absolute;
+  left:0;
+  top:0;
+  visibility:hidden;
+  -webkit-mask-image:linear-gradient(135deg, #000 -45%, transparent -5%);
+          mask-image:linear-gradient(135deg, #000 -45%, transparent -5%);
+  will-change:transform, mask-image;
+}
+
+/* =========================================================
+   HUD "SIGA-ME!" · ver js/modules/siga-hud.js
+========================================================= */
+.vm-siga-hud{
+  position:fixed;
+  left:0;
+  top:0;
+  z-index:calc(var(--z-header) - 1);
+  display:grid;
+  place-items:center;
+  box-sizing:border-box;
+  overflow:hidden;
+  border:1.5px solid var(--vm-red);
+  border-radius:28px;
+  background:var(--vm-white);
+  color:var(--vm-red);
+  box-shadow:var(--shadow-panel);
+  text-decoration:none;
+  visibility:hidden;
+  pointer-events:none;
+}
+.vm-siga-hud.is-on{ visibility:visible; pointer-events:auto; }
+.vm-siga-hud > *{ grid-area:1 / 1; }
+.vm-siga-hud__texto{ opacity:0; color:var(--vm-white); white-space:nowrap; font-size:1rem; }
+.vm-siga-hud svg{ width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.vm-siga-hud:hover svg,
+.vm-siga-hud:focus-visible svg{ transform:scale(1.1); transition:transform var(--dur-fast) ease; }

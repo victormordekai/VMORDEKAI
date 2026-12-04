@@ -50,7 +50,7 @@ export function cardHtml(p) {
           <div class="product-card__price">${esc(priceText(p))}</div>
         </div>
       </a>
-      <button type="button" class="product-card__add" data-cart-toggle="${esc(p.ref)}" aria-pressed="false" aria-label="Adicionar ${esc(p.nome)} à seleção">+</button>
+      <button type="button" class="product-card__add" data-cart-toggle="${esc(p.ref)}" aria-pressed="false" aria-label="Adicionar ${esc(p.nome)} ao carrinho">+</button>
     </article>`;
 }
 
@@ -121,7 +121,7 @@ export function sheetHtml(p, context = "page") {
         ${specsHtml(p)}
         ${priceHtml(p)}
         <div class="product-sheet__actions">
-          <button type="button" class="product-action product-action--select" data-cart-toggle="${esc(p.ref)}" aria-pressed="false"><span data-cart-label>+ Adicionar à seleção</span></button>
+          <button type="button" class="product-action product-action--select" data-cart-toggle="${esc(p.ref)}" aria-pressed="false"><span data-cart-label>+ Adicionar ao carrinho</span></button>
           <a class="product-action product-action--ghost" href="${reserveLink(p)}" target="_blank" rel="noopener noreferrer">${isCustom(p) ? "Pedir orçamento pelo WhatsApp" : "Reservar pelo WhatsApp"}</a>
           ${instagram}
           ${pageLink}

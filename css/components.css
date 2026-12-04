@@ -27,7 +27,10 @@ vm-header:not(:defined) > *{ display:none; }   /* evita piscar os links antes do
   font-family:var(--font-sans);
   line-height:1.2;
   z-index:var(--z-header);
+  transition:transform .38s var(--ease-out), box-shadow .38s ease;
 }
+/* V03 · fora do topo o navbar some ao descer e com a tela parada (ver site-header.js) */
+.header.is-hidden{ transform:translateY(-110%); box-shadow:none; }
 
 .logo-container{
   display:flex;
@@ -121,6 +124,84 @@ vm-header:not(:defined) > *{ display:none; }   /* evita piscar os links antes do
 
 @media (max-width:420px){
   .logo-text{ font-size:1.1rem; }
+}
+
+/* ---------- HUDs de navegação (navbar oculto) ----------
+   Círculo branco, borda e ícone no vermelho VMORDEKAI. Sanduíche e SHOP (ecobag), canto superior direito. */
+
+.vm-hud-nav{
+  position:fixed;
+  top:calc((var(--header-height) - 48px) / 2);
+  right:max(1rem, env(safe-area-inset-right, 0px));
+  z-index:var(--z-header);
+  display:flex;
+  flex-direction:column;
+  gap:.6rem;
+  visibility:hidden;
+  pointer-events:none;
+  transition:visibility 0s linear .45s;
+}
+.vm-hud-nav.is-on{ visibility:visible; pointer-events:auto; transition-delay:0s; }
+
+.vm-hud-btn{
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:48px;
+  height:48px;
+  padding:0;
+  border:1.5px solid var(--vm-red);
+  border-radius:50%;
+  background:var(--vm-white);
+  color:var(--vm-red);
+  box-shadow:var(--shadow-header);
+  cursor:pointer;
+  text-decoration:none;
+  transition:transform var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+.vm-hud-btn:hover,
+.vm-hud-btn:focus-visible{ transform:scale(1.06); box-shadow:var(--shadow-panel); }
+.vm-hud-btn svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+.vm-hud-btn--menu svg{ stroke-width:1.7; }
+.vm-hud-nav:not(.is-on) .vm-hud-btn--menu{ opacity:0; transition:opacity .2s ease; }
+
+.vm-hud-rotulo{
+  position:absolute;
+  right:calc(100% + .6rem);
+  top:50%;
+  padding:.45rem .8rem;
+  border:1.5px solid var(--vm-red);
+  border-radius:999px;
+  background:var(--vm-white);
+  color:var(--vm-red);
+  font:700 .72rem/1 var(--font-sans);
+  letter-spacing:.14em;
+  white-space:nowrap;
+  box-shadow:var(--shadow-header);
+  opacity:0;
+  transform:translate(10px, -50%);
+  pointer-events:none;
+  transition:opacity var(--dur-base) ease, transform var(--dur-base) var(--ease-out);
+}
+.vm-hud-btn--shop:hover .vm-hud-rotulo,
+.vm-hud-btn--shop:focus-visible .vm-hud-rotulo{ opacity:1; transform:translate(0, -50%); }
+
+.vm-hud-badge{
+  position:absolute;
+  top:-4px;
+  right:-4px;
+  min-width:20px;
+  height:20px;
+  padding:0 5px;
+  border-radius:999px;
+  background:var(--vm-red);
+  color:var(--vm-white);
+  font:700 .68rem/20px var(--font-sans);
+  text-align:center;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .header{ transition:none; }
 }
 
 /* ---------- MARCA VMORDEKAI · símbolo vetorial + logotipo na fonte própria ----------

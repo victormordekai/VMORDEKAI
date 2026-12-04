@@ -25,6 +25,18 @@
   <link rel="icon" type="image/png" sizes="32x32" href="imagens/logo-corpo.png">
   <link rel="apple-touch-icon" href="imagens/logo-corpo.png">
 
+  <!-- Abertura V03: cobre a página antes da primeira pintura; libera sozinha em 6 s se o JS falhar -->
+  <script>
+    (function () {
+      try {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var h = document.documentElement;
+        h.classList.add("vm-abertura");
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+        setTimeout(function () { h.classList.remove("vm-abertura", "vm-abertura--montada"); }, 6000);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preload" href="fontes/vmordekai.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
@@ -206,6 +218,6 @@
 
   <vm-footer></vm-footer>
 
-  <script type="module" src="js/site.js"></script>
+  <script type="module" src="js/index.js"></script>
 </body>
 </html>

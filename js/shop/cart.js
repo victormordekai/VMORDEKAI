@@ -1,6 +1,6 @@
-// VMORDEKAI® · seleção de produtos (carrinho).
+// VMORDEKAI® · carrinho de produtos.
 // Guarda referências e quantidades no navegador e monta o pedido para o WhatsApp.
-// Não há pagamento no site: a seleção vira uma mensagem com os códigos das peças.
+// Não há pagamento no site: o carrinho vira uma mensagem com os códigos das peças.
 //
 // Qualquer botão com data-cart-toggle="<ref>" adiciona ou remove a peça.
 // Usado em shop.html e nas páginas produto_<slug>.html.
@@ -54,7 +54,7 @@ function summary() {
 export function orderMessage(notes = "") {
   const { total, hasFrom, custom } = summary();
   const rows = lines().map(({ p, qty }) => `• ${qty}× ${p.nome} — ref. ${p.ref} — ${priceText(p)}`);
-  const text = ["Olá! Esta é a minha seleção na VMORDEKAI® SHOP:", "", ...rows, ""];
+  const text = ["Olá! Este é o meu carrinho na VMORDEKAI® SHOP:", "", ...rows, ""];
   if (total) text.push(`Estimativa: ${hasFrom ? "a partir de " : ""}${brl(total)}`);
   if (custom) text.push("Peças sob encomenda: aguardo orçamento conforme o lote.");
   if (notes.trim()) text.push("", `Observações: ${notes.trim()}`);
@@ -64,7 +64,7 @@ export function orderMessage(notes = "") {
 /* ---------- interface ---------- */
 const TEMPLATE = `
   <button type="button" class="cart-fab" data-cart-open aria-haspopup="dialog">
-    <span>SELEÇÃO</span><strong data-cart-count>0</strong>
+    <span>CARRINHO</span><strong data-cart-count>0</strong>
   </button>
   <div class="cart" hidden>
     <div class="cart__backdrop" data-cart-close></div>
@@ -72,25 +72,25 @@ const TEMPLATE = `
       <header class="cart__head">
         <div>
           <span class="product-ref">VMORDEKAI® SHOP</span>
-          <h2 id="cart-titulo">Sua seleção</h2>
+          <h2 id="cart-titulo">Seu carrinho</h2>
         </div>
-        <button type="button" class="cart__close" data-cart-close aria-label="Fechar seleção">FECHAR ✕</button>
+        <button type="button" class="cart__close" data-cart-close aria-label="Fechar carrinho">FECHAR ✕</button>
       </header>
       <ul class="cart__list" data-cart-list></ul>
-      <p class="cart__empty" data-cart-empty>Nenhuma peça selecionada. Use o botão <b>+</b> nos cards do catálogo.</p>
+      <p class="cart__empty" data-cart-empty>Nenhuma peça no carrinho. Use o botão <b>+</b> nos cards do catálogo.</p>
       <footer class="cart__foot" data-cart-foot>
         <p class="cart__total"><span>Estimativa</span> <strong data-cart-total></strong></p>
         <p class="cart__note" data-cart-note></p>
         <label class="cart__notes">Observações (cor, variação, bordado)
           <textarea rows="2" maxlength="400" data-cart-notes placeholder="Ex.: ZEN na cor Gray"></textarea>
         </label>
-        <a class="product-action cart__send" data-cart-send target="_blank" rel="noopener noreferrer">Enviar seleção pelo WhatsApp</a>
-        <button type="button" class="cart__clear" data-cart-clear>Limpar seleção</button>
+        <a class="product-action cart__send" data-cart-send target="_blank" rel="noopener noreferrer">Reservar pelo WhatsApp</a>
+        <button type="button" class="cart__clear" data-cart-clear>Limpar carrinho</button>
       </footer>
     </aside>
   </div>`;
 
-let root, drawer, panel, lastFocus;
+let root, drawer, panel, lastFocus, ultimaContagem = -1;
 const $ = sel => root.querySelector(sel);
 
 function lineHtml({ p, qty }) {
@@ -116,7 +116,7 @@ function render() {
   const { total, hasFrom, custom } = summary();
   $("[data-cart-count]").textContent = n;
   $(".cart-fab").classList.toggle("has-items", n > 0);
-  $(".cart-fab").setAttribute("aria-label", `Abrir seleção (${n} ${n === 1 ? "peça" : "peças"})`);
+  $(".cart-fab").setAttribute("aria-label", `Abrir carrinho (${n} ${n === 1 ? "peça" : "peças"})`);
   $("[data-cart-list]").innerHTML = lines().map(lineHtml).join("");
   $("[data-cart-empty]").hidden = n > 0;
   $("[data-cart-foot]").hidden = n === 0;
@@ -126,6 +126,9 @@ function render() {
     : "Valores e disponibilidade são confirmados no atendimento.";
   updateSendLink();
   syncButtons();
+  // Avisa o header (HUD do SHOP): contagem e se uma peça acabou de entrar.
+  document.dispatchEvent(new CustomEvent("vm:carrinho", { detail: { n, adicionou: ultimaContagem >= 0 && n > ultimaContagem } }));
+  ultimaContagem = n;
 }
 
 function updateSendLink() {
@@ -138,10 +141,10 @@ function syncButtons(scope = document) {
     if (btn.getAttribute("aria-pressed") === String(selected)) return;
     btn.setAttribute("aria-pressed", String(selected));
     const label = btn.querySelector("[data-cart-label]");
-    if (label) label.textContent = selected ? "✓ Na seleção" : "+ Adicionar à seleção";
+    if (label) label.textContent = selected ? "✓ No carrinho" : "+ Adicionar ao carrinho";
     else btn.textContent = selected ? "✓" : "+";
     const name = BY_REF.get(btn.dataset.cartToggle)?.nome ?? "";
-    btn.setAttribute("aria-label", selected ? `Remover ${name} da seleção` : `Adicionar ${name} à seleção`);
+    btn.setAttribute("aria-label", selected ? `Remover ${name} do carrinho` : `Adicionar ${name} ao carrinho`);
   });
 }
 
@@ -184,7 +187,7 @@ export function initCart() {
   });
   $("[data-cart-notes]").addEventListener("input", updateSendLink);
 
-  // Esc fecha primeiro a seleção; a ficha do produto, se aberta, continua onde está.
+  // Esc fecha primeiro o carrinho; a ficha do produto, se aberta, continua onde está.
   window.addEventListener("keydown", e => {
     if (e.key === "Escape" && !drawer.hidden) { e.stopPropagation(); close(); }
   }, true);
@@ -192,7 +195,7 @@ export function initCart() {
   // Catálogo, ficha e relacionados são renderizados depois: mantém os botões em dia.
   new MutationObserver(() => syncButtons()).observe(document.body, { childList: true, subtree: true });
 
-  // Outra aba alterou a seleção.
+  // Outra aba alterou o carrinho.
   window.addEventListener("storage", e => { if (e.key === STORAGE_KEY) { items.clear(); load(); render(); } });
 
   render();
