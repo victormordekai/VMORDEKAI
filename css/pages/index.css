@@ -246,6 +246,7 @@ html.vm-abertura.vm-abertura--montada::after{ display:none; }
   visibility:hidden;
   -webkit-mask-image:linear-gradient(135deg, #000 -45%, transparent -5%);
           mask-image:linear-gradient(135deg, #000 -45%, transparent -5%);
+  transform-origin:0 0;
   will-change:transform, mask-image;
 }
 
@@ -271,8 +272,16 @@ html.vm-abertura.vm-abertura--montada::after{ display:none; }
   pointer-events:none;
 }
 .vm-siga-hud.is-on{ visibility:visible; pointer-events:auto; }
-.vm-siga-hud > *{ grid-area:1 / 1; }
-.vm-siga-hud__texto{ opacity:0; color:var(--vm-white); white-space:nowrap; font-size:1rem; }
-.vm-siga-hud svg{ width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.vm-siga-hud__texto{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%, -50%);
+  opacity:0;
+  color:var(--vm-white);
+  white-space:nowrap;
+  font-size:1rem;
+}
+.vm-siga-hud svg{ display:block; width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
 .vm-siga-hud:hover svg,
 .vm-siga-hud:focus-visible svg{ transform:scale(1.1); transition:transform var(--dur-fast) ease; }

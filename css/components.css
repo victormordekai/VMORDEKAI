@@ -126,6 +126,24 @@ vm-header:not(:defined) > *{ display:none; }   /* evita piscar os links antes do
   .logo-text{ font-size:1.1rem; }
 }
 
+/* ---------- TRAÇO DE ESBOÇO · js/modules/traco.js ----------
+   Sublinhado à mão que se desenha e "ferve" de vez em quando. */
+.vm-traco{
+  position:absolute;
+  height:14px;
+  overflow:visible;
+  pointer-events:none;
+}
+.vm-traco path{
+  fill:none;
+  stroke:var(--vm-red);
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  opacity:.85;
+}
+.vm-traco path + path{ stroke-width:1.2; opacity:.55; }
+
 /* ---------- HUDs de navegação (navbar oculto) ----------
    Círculo branco, borda e ícone no vermelho VMORDEKAI. Sanduíche e SHOP (ecobag), canto superior direito. */
 
@@ -142,6 +160,25 @@ vm-header:not(:defined) > *{ display:none; }   /* evita piscar os links antes do
   transition:visibility 0s linear .45s;
 }
 .vm-hud-nav.is-on{ visibility:visible; pointer-events:auto; transition-delay:0s; }
+
+.vm-hud-logo{
+  position:fixed;
+  top:calc((var(--header-height) - 44px) / 2);
+  left:max(1rem, env(safe-area-inset-left, 0px));
+  z-index:var(--z-header);
+  display:block;
+  width:44px;
+  height:44px;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:scale(.92);
+  transition:opacity .6s ease, transform .6s var(--ease-out), visibility 0s linear .6s;
+}
+.vm-hud-logo.is-on{ opacity:1; visibility:visible; pointer-events:auto; transform:none; transition-delay:0s; }
+.vm-hud-logo img{ display:block; width:100%; height:100%; filter:drop-shadow(0 2px 6px rgba(20, 15, 22, .18)); }
+.vm-hud-logo:hover img,
+.vm-hud-logo:focus-visible img{ transform:scale(1.06); transition:transform var(--dur-fast) ease; }
 
 .vm-hud-btn{
   position:relative;

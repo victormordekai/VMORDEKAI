@@ -1,53 +1,52 @@
-// VMORDEKAI® · tremor da assinatura no hero (V03).
-// Mouse sobre o hero: a marca treme de leve (±1,5 px, ±0,8°, ritmo irregular).
-// Mouse sai: ela fica parada na última posição por 1 s e então volta ao lugar.
-// No toque (celular), um ciclo curto. Desligado com "reduzir movimento" e durante a abertura.
+// VMORDEKAI® · reação da assinatura do hero ao mouse (V03.1).
+// Mouse sobre a marca: ela amplia suavemente, sem tremer.
+// Mouse passa (sai): 1 s depois ela vibra uma única vez, curta e amortecida, e volta ao tamanho.
+// No toque (celular): amplia, e 1 s depois vibra e volta. Nada disso roda durante a abertura
+// nem com "reduzir movimento" (aí ela só amplia e volta).
 
-const ESPERA_MS = 1000;
-const VOLTA = "transform .6s cubic-bezier(.2,.75,.2,1)";
+const AMPLIA = 1.06;
+const ATRASO_MS = 1000;
+const VIBRA_MS = 620;
 
 export function initHeroTremor() {
-  const hero = document.querySelector(".hero");
-  const marca = hero?.querySelector(".hero-logo");
-  if (!marca || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  let raf = 0, solta = 0, toque = 0, proximo = 0;
-  const atual = { x: 0, y: 0, r: 0 }, alvo = { x: 0, y: 0, r: 0 };
-  const sorteio = a => (Math.random() * 2 - 1) * a;
+  const marca = document.querySelector(".hero .hero-logo");
+  if (!marca) return;
+  const reduzir = matchMedia("(prefers-reduced-motion: reduce)");
   const abrindo = () => document.documentElement.classList.contains("vm-abertura");
 
-  const quadro = agora => {
-    if (agora > proximo) {
-      alvo.x = sorteio(1.5); alvo.y = sorteio(1.2); alvo.r = sorteio(.8);
-      proximo = agora + 55 + Math.random() * 80;
-    }
-    for (const k of ["x", "y", "r"]) atual[k] += (alvo[k] - atual[k]) * .35;
-    marca.style.transform = `translate(${atual.x.toFixed(2)}px, ${atual.y.toFixed(2)}px) rotate(${atual.r.toFixed(3)}deg)`;
-    raf = requestAnimationFrame(quadro);
-  };
+  let espera = 0, vibracao = null;
+  marca.style.transition = "transform .55s cubic-bezier(.2,.75,.2,1)";
 
-  const comecar = () => {
+  const ampliar = () => {
     if (abrindo()) return;
-    clearTimeout(solta);
-    marca.style.transition = "none";
-    if (!raf) raf = requestAnimationFrame(quadro);
-  };
-  const soltar = () => {
-    if (!raf) return;
-    cancelAnimationFrame(raf);
-    raf = 0;
-    solta = setTimeout(() => {
-      marca.style.transition = VOLTA;
-      marca.style.transform = "";
-      atual.x = atual.y = atual.r = 0;
-    }, ESPERA_MS);
+    clearTimeout(espera);
+    vibracao?.cancel();
+    marca.style.transform = `scale(${AMPLIA})`;
   };
 
-  hero.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") comecar(); });
-  hero.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") soltar(); });
-  hero.addEventListener("touchstart", () => {
-    comecar();
-    clearTimeout(toque);
-    toque = setTimeout(soltar, 900);
-  }, { passive: true });
+  const vibrarEVoltar = () => {
+    if (reduzir.matches) { marca.style.transform = ""; return; }
+    // tremor amortecido em torno da escala ampliada; termina no tamanho normal
+    const q = [];
+    for (let i = 0; i <= 10; i++) {
+      const a = 1 - i / 10;
+      const s = AMPLIA + (1 - AMPLIA) * (i / 10);
+      const x = i % 2 ? 1.8 * a : -1.8 * a, r = i % 2 ? -.9 * a : .9 * a;
+      q.push({ transform: `translate(${(i === 10 ? 0 : x).toFixed(2)}px, 0) rotate(${(i === 10 ? 0 : r).toFixed(2)}deg) scale(${s.toFixed(4)})` });
+    }
+    marca.style.transition = "none";
+    marca.style.transform = "";
+    vibracao = marca.animate(q, { duration: VIBRA_MS, easing: "linear" });
+    vibracao.finished.then(() => { marca.style.transition = "transform .55s cubic-bezier(.2,.75,.2,1)"; }).catch(() => {});
+  };
+
+  const soltar = () => {
+    if (abrindo()) return;
+    clearTimeout(espera);
+    espera = setTimeout(vibrarEVoltar, ATRASO_MS);
+  };
+
+  marca.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") ampliar(); });
+  marca.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") soltar(); });
+  marca.addEventListener("touchstart", () => { ampliar(); soltar(); }, { passive: true });
 }

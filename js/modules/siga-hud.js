@@ -1,6 +1,6 @@
 // VMORDEKAI® · "SIGA-ME!" vira HUD (V03).
 // Quando o hero sai da tela, o botão não salta para o canto: depois de uma pausa, ele reaparece
-// no centro superior (por onde saiu) e desce devagar até o canto inferior direito, transformando-se
+// no centro superior (por onde saiu) e desce devagar até o canto inferior esquerdo, transformando-se
 // de botão vermelho em círculo branco com borda e ícone do Instagram no vermelho VMORDEKAI.
 // Quando o hero volta, o HUD faz o caminho de volta e se reabre no lugar do botão.
 
@@ -32,7 +32,7 @@ export function initSigaHud() {
 
   let estado = "casa", espera = 0;
 
-  const doca = () => ({ x: innerWidth - TAM - MARGEM, y: innerHeight - TAM - MARGEM, w: TAM, h: TAM });
+  const doca = () => ({ x: MARGEM, y: innerHeight - TAM - MARGEM, w: TAM, h: TAM });
   const caixa = r => ({ x: r.left, y: r.top, w: r.width, h: r.height });
   const pousar = g => Object.assign(hud.style, {
     transform: `translate(${g.x}px, ${g.y}px)`, width: `${g.w}px`, height: `${g.h}px`

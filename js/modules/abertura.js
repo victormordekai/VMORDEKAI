@@ -4,7 +4,8 @@
 //   0,15–1,35  a assinatura surge por uma frente diagonal (sup. esquerdo → inf. direito, 135°),
 //              do transparente ao vermelho sólido; a frente corre paralela ao braço direito do V
 //   1,35–1,6   pausa com a marca sólida no centro
-//   1,6–2,5    a cortina sobe em curva (como no RETEAR) e a marca vai ao seu lugar no hero
+//   1,6–2,5    a cortina sobe em curva (como no RETEAR); a marca recua do tamanho de abertura
+//              (1,2×) ao do hero e vai ao seu lugar, e o hero por baixo faz zoom out (1,08× → 1×)
 // A camada é criada antes da primeira pintura pelo script inline do <head> (classe vm-abertura);
 // se este módulo falhar, o próprio script inline libera a página em 6 s.
 
@@ -12,7 +13,9 @@ const CONFIG = Object.freeze({
   duracaoMs: 2500,
   surge: [150, 1350],
   cortina: [1600, 2500],
-  esperaFonteMs: 1200
+  esperaFonteMs: 1200,
+  escalaMarca: 1.2,      // na abertura a marca é ligeiramente maior que no hero
+  escalaHero: 1.08       // o hero entra "de perto" e recua (zoom out) enquanto a cortina sobe
 });
 
 const raiz = document.documentElement;
@@ -72,13 +75,22 @@ function rodar(camada, cortina, marca, heroLogo) {
   marca.style.width = `${r.width}px`;
   const h = marca.offsetHeight;
   const destino = { x: r.left, y: r.top + pad };
+  const S0 = CONFIG.escalaMarca;
+
+  // o conteúdo da página recua a partir do centro da marca
+  const conteudo = document.querySelector("main");
+  if (conteudo) {
+    const m = conteudo.getBoundingClientRect();
+    conteudo.style.transformOrigin = `${destino.x + r.width / 2 - m.left}px ${destino.y + h / 2 - m.top}px`;
+    conteudo.style.transform = `scale(${CONFIG.escalaHero})`;
+  }
 
   let inicio = 0;
   const quadro = agora => {
     if (!inicio) inicio = agora;
     const t = agora - inicio;
     const vw = innerWidth, vh = innerHeight;
-    const origem = { x: (vw - r.width) / 2, y: (vh - h) / 2 };
+    const origem = { x: (vw - r.width * S0) / 2, y: (vh - h * S0) / 2 };
 
     // frente diagonal: preto = visível; atrás da frente a cor já é sólida
     const ps = seno(fase(t, CONFIG.surge));
@@ -103,10 +115,15 @@ function rodar(camada, cortina, marca, heroLogo) {
       cortina.style.clipPath = `polygon(${pts.join(",")})`;
     }
     const pm = suave(fase(t, CONFIG.cortina));
-    marca.style.transform = `translate(${(origem.x + (destino.x - origem.x) * pm).toFixed(2)}px, ${(origem.y + (destino.y - origem.y) * pm).toFixed(2)}px)`;
+    const s = S0 + (1 - S0) * pm;
+    marca.style.transform = `translate(${(origem.x + (destino.x - origem.x) * pm).toFixed(2)}px, ${(origem.y + (destino.y - origem.y) * pm).toFixed(2)}px) scale(${s.toFixed(4)})`;
+    if (conteudo) conteudo.style.transform = `scale(${(CONFIG.escalaHero + (1 - CONFIG.escalaHero) * pc).toFixed(4)})`;
     marca.style.visibility = "visible";
 
-    if (t >= CONFIG.duracaoMs) return encerrar(camada);
+    if (t >= CONFIG.duracaoMs) {
+      if (conteudo) conteudo.style.transform = conteudo.style.transformOrigin = "";
+      return encerrar(camada);
+    }
     requestAnimationFrame(quadro);
   };
   requestAnimationFrame(quadro);

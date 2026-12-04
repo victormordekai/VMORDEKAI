@@ -6,6 +6,8 @@ import "./components.js";
 import "./components/site-contact.js";
 import { initReveal } from "./modules/reveal.js";
 import { initRotators } from "./modules/rotator.js";
+import { initTraco } from "./modules/traco.js";
 
 initReveal();
 initRotators();
+initTraco();

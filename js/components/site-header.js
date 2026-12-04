@@ -14,6 +14,8 @@
 //   OCIOSO_MS sem rolagem. Menu aberto, foco de teclado ou mouse sobre o header o mantêm.
 // · Com o navbar oculto surgem dois HUDs: menu sanduíche e SHOP (ecobag). O SHOP sai do
 //   lugar do link no nav e volta para ele quando o navbar reaparece; vibra de tempos em tempos.
+// · 0,7 s depois de o navbar sumir, o símbolo VMORDEKAI (sem o nome) surge suavemente como HUD no canto
+//   superior esquerdo; quando o navbar volta, ele vai na hora para o lugar do logo no nav.
 // · Ao passar o mouse, o HUD do SHOP mostra o nome: SELEÇÃO (leva ao Shop) ou, em páginas com carrinho
 //   (evento "vm:carrinho"), CARRINHO, com a contagem, abrindo o carrinho.
 
@@ -33,7 +35,7 @@ const ehShop = a => {
 };
 
 class SiteHeader extends HTMLElement {
-  #header; #nav; #toggle; #hud; #hudShop; #hudMenu; #badge; #linkShop;
+  #header; #nav; #toggle; #hud; #hudShop; #hudMenu; #badge; #linkShop; #hudLogo; #esperaLogo = 0;
   #visivel = true; #ultimoY = 0; #ocioso = 0; #temCarrinho = false; #vibra = 0; #setOpen = () => {};
 
   connectedCallback() {
@@ -57,6 +59,7 @@ class SiteHeader extends HTMLElement {
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menu">☰</button>
         <nav class="nav-menu" id="nav-menu" aria-label="Navegação principal"><ul></ul></nav>
       </header>
+      <a class="vm-hud-logo" href="${PAGES.home}" aria-label="${SITE.name} — início" tabindex="-1" aria-hidden="true"><img src="${SITE.logo}" alt="" width="44" height="44"></a>
       <div class="vm-hud-nav" aria-hidden="true">
         <button type="button" class="vm-hud-btn vm-hud-btn--menu" aria-label="Mostrar menu" tabindex="-1">${ICONE_MENU}</button>
         <a class="vm-hud-btn vm-hud-btn--shop" href="${PAGES.shop}" aria-label="Seleção · Shop" tabindex="-1">${ICONE_SACOLA}<span class="vm-hud-badge" hidden>0</span><span class="vm-hud-rotulo" aria-hidden="true">SELEÇÃO</span></a>
@@ -76,6 +79,7 @@ class SiteHeader extends HTMLElement {
     this.#hudMenu = this.querySelector(".vm-hud-btn--menu");
     this.#hudShop = this.querySelector(".vm-hud-btn--shop");
     this.#badge = this.querySelector(".vm-hud-badge");
+    this.#hudLogo = this.querySelector(".vm-hud-logo");
     this.#linkShop = links.find(ehShop) || null;
 
     this.#bindMenu();
@@ -83,7 +87,7 @@ class SiteHeader extends HTMLElement {
     this.#bindHud();
   }
 
-  disconnectedCallback() { clearTimeout(this.#ocioso); clearTimeout(this.#vibra); }
+  disconnectedCallback() { clearTimeout(this.#ocioso); clearTimeout(this.#vibra); clearTimeout(this.#esperaLogo); }
 
   #bindMenu() {
     const setOpen = open => {
@@ -147,6 +151,7 @@ class SiteHeader extends HTMLElement {
     this.#hudMenu.tabIndex = this.#hudShop.tabIndex = sim ? -1 : 0;
     if (!sim) this.#setOpen(false);
     this.#voo(sim, origem);
+    this.#logo(sim);
     sim ? clearTimeout(this.#vibra) : this.#agendarVibracao();
   }
 
@@ -176,6 +181,40 @@ class SiteHeader extends HTMLElement {
       .finished.then(a => voltar && this.#hudShop.getAnimations().forEach(x => x.cancel())).catch(() => {});
     this.#hudMenu.animate([{ transform: "scale(.6)", opacity: 0 }, { transform: "none", opacity: 1 }],
       { duration: 360, easing: "ease-out", direction: voltar ? "reverse" : "normal" });
+  }
+
+  /** HUD do símbolo: entra 0,7 s depois de o nav sumir; volta na hora para o logo do nav. */
+  #logo(navVisivel) {
+    clearTimeout(this.#esperaLogo);
+    const hud = this.#hudLogo;
+    if (!navVisivel) {
+      this.#esperaLogo = setTimeout(() => {
+        hud.getAnimations().forEach(a => a.cancel());
+        hud.classList.add("is-on");
+        hud.tabIndex = 0;
+        hud.removeAttribute("aria-hidden");
+      }, 700);
+      return;
+    }
+    hud.tabIndex = -1;
+    hud.setAttribute("aria-hidden", "true");
+    if (!hud.classList.contains("is-on")) return;
+    const alvo = this.querySelector(".logo-container img").getBoundingClientRect();
+    const corr = -this.#header.getBoundingClientRect().top;
+    const r = hud.getBoundingClientRect();
+    const dx = alvo.left + alvo.width / 2 - (r.left + r.width / 2);
+    const dy = alvo.top + alvo.height / 2 + corr - (r.top + r.height / 2);
+    const k = alvo.width / r.width;
+    const fim = () => {          // some sem esmaecer de volta no canto
+      hud.style.transition = "none";
+      hud.classList.remove("is-on");
+      hud.getAnimations().forEach(a => a.cancel());
+      void hud.offsetWidth;
+      hud.style.transition = "";
+    };
+    if (REDUZIR.matches) return fim();
+    hud.animate([{ transform: "none" }, { transform: `translate(${dx}px, ${dy}px) scale(${k})` }],
+      { duration: 380, easing: "cubic-bezier(.2,.75,.2,1)", fill: "forwards" }).finished.then(fim).catch(() => {});
   }
 
   #tremer(forte = false) {
